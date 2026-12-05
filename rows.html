@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Selection folding sample</title>
+<style>
+  [role=row] { height: 22px; }
+  [data-collapsed] { width: 0; height: 0; padding: 0; overflow: hidden; }
+</style>
+<div role="grid" aria-label="Inbox" aria-multiselectable="true" id="grid"></div>
+<script>
+  const hidden = Number(new URLSearchParams(location.search).get('hidden'));
+  for (let i = 0; i < 30 + hidden; i++) {
+    const row = document.createElement('div');
+    row.setAttribute('role', 'row');
+    row.setAttribute('aria-label', `Message ${i}`);
+    row.setAttribute('aria-selected', String(i === 15 || i >= 30));
+    if (i >= 30) row.dataset.collapsed = '';
+    grid.append(row);
+    const cell = document.createElement('span');
+    cell.setAttribute('role', 'gridcell');
+    cell.textContent = `Message ${i}`;
+    row.append(cell);
+  }
+</script>
